@@ -3,6 +3,20 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
 export default function HeroSection() {
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const scrollToServices = () => {
+    const servicesSection = document.getElementById('services');
+    if (servicesSection) {
+      servicesSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section className="relative min-h-screen flex items-center bg-hero-pattern bg-cover bg-center">
       <div className="absolute inset-0 bg-gradient-to-b from-metarealm-black/80 to-metarealm-black"></div>
@@ -29,6 +43,7 @@ export default function HeroSection() {
             <Button 
               className="bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black text-lg px-8 py-6"
               size="lg"
+              onClick={scrollToServices}
             >
               Our Services
             </Button>
@@ -37,8 +52,9 @@ export default function HeroSection() {
               variant="outline" 
               className="border-metarealm-gold text-metarealm-gold hover:bg-metarealm-gold/10 text-lg px-8 py-6"
               size="lg"
+              onClick={scrollToContact}
             >
-              Portfolio <ArrowRight className="ml-2 h-5 w-5" />
+              Contact Us <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>
         </div>

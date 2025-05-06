@@ -24,6 +24,16 @@ export default function Navbar() {
     };
   }, []);
 
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+    }
+  };
+
   return (
     <nav 
       className={cn(
@@ -50,8 +60,11 @@ export default function Navbar() {
             <NavLink href="#about">About</NavLink>
             <NavLink href="#clients">Clients</NavLink>
             <NavLink href="#contact">Contact</NavLink>
-            <Button className="bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black">
-              Get Started
+            <Button 
+              className="bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black"
+              onClick={scrollToContact}
+            >
+              Contact Us
             </Button>
           </div>
 
@@ -76,8 +89,11 @@ export default function Navbar() {
             <MobileNavLink href="#about" onClick={() => setIsMenuOpen(false)}>About</MobileNavLink>
             <MobileNavLink href="#clients" onClick={() => setIsMenuOpen(false)}>Clients</MobileNavLink>
             <MobileNavLink href="#contact" onClick={() => setIsMenuOpen(false)}>Contact</MobileNavLink>
-            <Button className="bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black w-full">
-              Get Started
+            <Button 
+              className="bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black w-full"
+              onClick={scrollToContact}
+            >
+              Contact Us
             </Button>
           </div>
         </div>

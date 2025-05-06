@@ -1,6 +1,7 @@
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, ArrowRight, MessageSquare, Share2, Mic, Twitter, Star, FileSearch, Award, TrendingUp } from "lucide-react";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const services = [
   {
@@ -117,27 +118,41 @@ export default function ServicesSection() {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <Card key={index} className="bg-gradient-to-b from-gray-900 to-metarealm-black border-metarealm-gold/30 hover:border-metarealm-gold transition-all duration-300 h-full">
-              <CardHeader>
-                <div className="text-metarealm-gold mb-4">{service.icon}</div>
-                <CardTitle className="text-metarealm-gold text-xl">{service.title}</CardTitle>
-                <CardDescription className="text-gray-400">{service.description}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  {service.features.map((feature, fIndex) => (
-                    <li key={fIndex} className="flex items-center">
-                      <span className="text-metarealm-gold mr-2">✓</span>
-                      <span className="text-gray-300">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-4">
+            {services.map((service, index) => (
+              <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/3">
+                <Card className="bg-gradient-to-b from-gray-900 to-metarealm-black border-metarealm-gold/30 hover:border-metarealm-gold transition-all duration-300 h-full">
+                  <CardHeader>
+                    <div className="text-metarealm-gold mb-4">{service.icon}</div>
+                    <CardTitle className="text-metarealm-gold text-xl">{service.title}</CardTitle>
+                    <CardDescription className="text-gray-400">{service.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {service.features.map((feature, fIndex) => (
+                        <li key={fIndex} className="flex items-center">
+                          <span className="text-metarealm-gold mr-2">✓</span>
+                          <span className="text-gray-300">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="flex justify-center gap-2 mt-8">
+            <CarouselPrevious className="relative inset-0 translate-y-0" />
+            <CarouselNext className="relative inset-0 translate-y-0" />
+          </div>
+        </Carousel>
       </div>
     </section>
   );

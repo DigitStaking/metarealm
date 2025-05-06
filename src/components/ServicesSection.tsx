@@ -1,32 +1,108 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Users, ArrowRight, MessageSquare, Discord, Microphone, Twitter, Star, FileSearch, Award, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const services = [
   {
-    title: "Game Marketing Strategy",
-    description: "Comprehensive marketing plans tailored to your game's unique audience and market position.",
-    icon: "🎯",
-    features: ["Audience analysis", "Competitive positioning", "Launch strategy"]
+    title: "User Acquisition",
+    description: "Targeted user acquisition campaigns across Asia with focus on retention and growth.",
+    icon: <Users className="h-6 w-6" />,
+    features: [
+      "Indonesia focused retention campaigns",
+      "Pan-Asia scaling campaigns",
+      "Telegram Gaming groups & KOLs collaboration",
+      "Full KPI tracking with Vexor platform"
+    ]
   },
   {
-    title: "Influencer Campaigns",
-    description: "Connect with gaming influencers who will showcase your game to their engaged audiences.",
-    icon: "🎮",
-    features: ["Influencer matching", "Campaign management", "Performance tracking"]
+    title: "Tournaments",
+    description: "Organize engaging IRL and online tournaments in strategic global locations.",
+    icon: <ArrowRight className="h-6 w-6" />,
+    features: [
+      "IRL events in Brazil, Colombia, Vietnam, Philippines, Indonesia",
+      "Online tournaments with high engagement",
+      "Professional shoutcasting",
+      "Gamenights and live events"
+    ]
   },
   {
-    title: "Community Management",
-    description: "Build and nurture dedicated player communities that champion your game.",
-    icon: "👥",
-    features: ["Community building", "Engagement strategies", "Player retention"]
+    title: "KOL Marketing",
+    description: "Connect with authentic Web3 gaming influencers who truly engage with your product.",
+    icon: <Users className="h-6 w-6" />,
+    features: [
+      "Web3 KOL activation",
+      "Guild collaborations",
+      "Authentic influencer partnerships",
+      "Community-focused campaigns"
+    ]
   },
   {
-    title: "PR & Media Relations",
-    description: "Get your game featured in prominent gaming publications and media outlets.",
-    icon: "📱",
-    features: ["Media outreach", "Press kit creation", "Review coordination"]
+    title: "Social Media Management",
+    description: "Comprehensive social media strategy and execution for gaming projects.",
+    icon: <MessageSquare className="h-6 w-6" />,
+    features: [
+      "Content creation",
+      "Community engagement",
+      "Reply and outreach services",
+      "Monthly analytics and KPI consultation"
+    ]
+  },
+  {
+    title: "Discord Community Growth",
+    description: "Build vibrant Discord communities with 24/7 engagement and custom gamification.",
+    icon: <Discord className="h-6 w-6" />,
+    features: [
+      "Community management",
+      "Security implementation",
+      "Custom bot creation",
+      "Gamification and reward systems"
+    ]
+  },
+  {
+    title: "Voice Acting",
+    description: "Professional voice acting services to bring your game characters to life.",
+    icon: <Microphone className="h-6 w-6" />,
+    features: [
+      "Character voiceovers",
+      "Multilingual options",
+      "Professional recording",
+      "Character development"
+    ]
+  },
+  {
+    title: "Twitter Shows",
+    description: "Engage your audience through professional Twitter Spaces shows and discussions.",
+    icon: <Twitter className="h-6 w-6" />,
+    features: [
+      "Regular Twitter Spaces",
+      "Community Q&A sessions",
+      "Industry expert guests",
+      "Audience building"
+    ]
+  },
+  {
+    title: "Strategic Advisory",
+    description: "Expert guidance and high-value partnerships for gaming projects.",
+    icon: <Star className="h-6 w-6" />,
+    features: [
+      "Project development guidance",
+      "Market positioning",
+      "Brand partnerships",
+      "Growth strategies"
+    ]
+  },
+  {
+    title: "Game Testing & QA",
+    description: "Comprehensive game testing to ensure top-tier performance and user experience.",
+    icon: <FileSearch className="h-6 w-6" />,
+    features: [
+      "Functionality testing",
+      "Performance optimization",
+      "User experience evaluation",
+      "Cross-platform compatibility"
+    ]
   }
 ];
 
@@ -43,11 +119,11 @@ export default function ServicesSection() {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <Card key={index} className="bg-gradient-to-b from-gray-900 to-metarealm-black border-metarealm-gold/30 hover:border-metarealm-gold transition-all duration-300 h-full">
               <CardHeader>
-                <div className="text-4xl mb-4">{service.icon}</div>
+                <div className="text-metarealm-gold mb-4">{service.icon}</div>
                 <CardTitle className="text-metarealm-gold text-xl">{service.title}</CardTitle>
                 <CardDescription className="text-gray-400">{service.description}</CardDescription>
               </CardHeader>

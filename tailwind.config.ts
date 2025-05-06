@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -52,6 +53,13 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				metarealm: {
+					gold: '#d4af37',
+					darkgold: '#aa8c2c',
+					black: '#0f0f0f',
+					purple: '#6a42bd',
+					darkpurple: '#4a2d8b',
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -84,12 +92,32 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'float': {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-10px)' }
+				},
+				'glow': {
+					'0%, 100%': { 
+						textShadow: '0 0 5px rgba(212, 175, 55, 0.5), 0 0 10px rgba(212, 175, 55, 0.3)'
+					},
+					'50%': { 
+						textShadow: '0 0 15px rgba(212, 175, 55, 0.8), 0 0 20px rgba(212, 175, 55, 0.5)'
+					}
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
-			}
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'float': 'float 6s ease-in-out infinite',
+				'glow': 'glow 3s ease-in-out infinite'
+			},
+			backgroundImage: {
+				'hero-pattern': 'linear-gradient(to bottom, rgba(15, 15, 15, 0.9), rgba(15, 15, 15, 0.7)), url("/lovable-uploads/2210f57c-011c-473a-8d01-a6f3c74289ce.png")',
+				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+				'gold-gradient': 'linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%)',
+				'dark-gradient': 'linear-gradient(to bottom, #0f0f0f, #1a1a1a)',
+			},
 		}
 	},
 	plugins: [require("tailwindcss-animate")],

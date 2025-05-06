@@ -64,9 +64,6 @@ export default function Footer() {
               <li>
                 <a href="#contact" className="text-gray-400 hover:text-metarealm-gold transition-colors">Contact</a>
               </li>
-              <li>
-                <a href="#privacy" className="text-gray-400 hover:text-metarealm-gold transition-colors">Privacy Policy</a>
-              </li>
             </ul>
           </div>
         </div>
@@ -77,7 +74,6 @@ export default function Footer() {
           </div>
           
           <div className="flex space-x-6">
-            <a href="#privacy" className="text-gray-400 hover:text-metarealm-gold text-sm">Privacy Policy</a>
             <a href="mailto:digitstak@meta-realm.xyz" className="text-gray-400 hover:text-metarealm-gold text-sm">Contact Us</a>
           </div>
         </div>

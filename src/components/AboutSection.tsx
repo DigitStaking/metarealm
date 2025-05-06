@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -83,9 +82,6 @@ export default function AboutSection() {
                 <p className="text-lg">
                   At MetaRealm, we're passionate about transforming the gaming landscape by creating meaningful connections between players, developers, and communities. Our mission is to elevate gaming experiences through innovative marketing strategies, community building, and global networking.
                 </p>
-                <p className="text-lg">
-                  We believe that games are more than just entertainment – they're powerful platforms for connection, creativity, and growth. Through our specialized services, we help game developers realize their full potential and connect with the audiences who will love their creations.
-                </p>
               </div>
             )}
             
@@ -96,9 +92,6 @@ export default function AboutSection() {
                 </p>
                 <p className="text-lg">
                   Our extensive network spans across Indonesia, Philippines, Vietnam, and other key Asian markets, allowing us to deliver targeted campaigns with significant reach and engagement. By cultivating genuine relationships with gaming communities, we've developed a trusted ecosystem that generates authentic excitement for new gaming experiences.
-                </p>
-                <p className="text-lg">
-                  Through our network, we facilitate connections between game developers and their ideal audience, creating opportunities for meaningful engagement that drives long-term success.
                 </p>
               </div>
             )}

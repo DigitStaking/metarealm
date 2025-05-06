@@ -58,8 +58,6 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-6">
             <NavLink href="#services">Services</NavLink>
             <NavLink href="#about">About</NavLink>
-            <NavLink href="#clients">Clients</NavLink>
-            <NavLink href="#contact">Contact</NavLink>
             <Button 
               className="bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black"
               onClick={scrollToContact}
@@ -87,8 +85,6 @@ export default function Navbar() {
           <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
             <MobileNavLink href="#services" onClick={() => setIsMenuOpen(false)}>Services</MobileNavLink>
             <MobileNavLink href="#about" onClick={() => setIsMenuOpen(false)}>About</MobileNavLink>
-            <MobileNavLink href="#clients" onClick={() => setIsMenuOpen(false)}>Clients</MobileNavLink>
-            <MobileNavLink href="#contact" onClick={() => setIsMenuOpen(false)}>Contact</MobileNavLink>
             <Button 
               className="bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black w-full"
               onClick={scrollToContact}

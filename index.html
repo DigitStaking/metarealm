@@ -18,6 +18,29 @@
     <meta name="twitter:image" content="/lovable-uploads/2210f57c-011c-473a-8d01-a6f3c74289ce.png" />
     
     <link rel="icon" href="/lovable-uploads/2210f57c-011c-473a-8d01-a6f3c74289ce.png" type="image/png">
+    
+    <!-- Error handling for third-party scripts -->
+    <script>
+      // Create a custom error handler for third-party scripts
+      window.addEventListener('error', function(event) {
+        // Only log errors if they're not from third-party domains
+        if (!event.filename || 
+            !event.filename.includes('facebook.net') && 
+            !event.filename.includes('tiktok.com') && 
+            !event.filename.includes('google-analytics.com') &&
+            !event.filename.includes('sentry.io')) {
+          console.error('Script error:', event);
+        }
+        // Prevent default browser error handling for third-party script errors
+        if (event.filename && (
+            event.filename.includes('facebook.net') || 
+            event.filename.includes('tiktok.com') || 
+            event.filename.includes('google-analytics.com') ||
+            event.filename.includes('sentry.io'))) {
+          event.preventDefault();
+        }
+      }, true);
+    </script>
   </head>
 
   <body>

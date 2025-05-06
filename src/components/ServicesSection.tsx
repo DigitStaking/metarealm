@@ -1,7 +1,7 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, ArrowRight, MessageSquare, Discord, Microphone, Twitter, Star, FileSearch, Award, TrendingUp } from "lucide-react";
+import { Users, ArrowRight, MessageSquare, Share2, Mic, Twitter, Star, FileSearch, Award, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const services = [
@@ -52,7 +52,7 @@ const services = [
   {
     title: "Discord Community Growth",
     description: "Build vibrant Discord communities with 24/7 engagement and custom gamification.",
-    icon: <Discord className="h-6 w-6" />,
+    icon: <Share2 className="h-6 w-6" />,
     features: [
       "Community management",
       "Security implementation",
@@ -63,7 +63,7 @@ const services = [
   {
     title: "Voice Acting",
     description: "Professional voice acting services to bring your game characters to life.",
-    icon: <Microphone className="h-6 w-6" />,
+    icon: <Mic className="h-6 w-6" />,
     features: [
       "Character voiceovers",
       "Multilingual options",

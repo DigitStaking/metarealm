@@ -4,7 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from "@/hooks/use-toast";
+import { toast as sonnerToast } from "@/components/ui/sonner";
 import { Mail, MessageSquare, Globe, Instagram, Youtube } from 'lucide-react';
+import { supabase } from "@/integrations/supabase/client";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -14,28 +16,61 @@ export default function ContactSection() {
     company: '',
     message: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
     
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you as soon as possible.",
-    });
+    if (!formData.name || !formData.email || !formData.message) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill out all required fields (name, email, message).",
+        variant: "destructive"
+      });
+      return;
+    }
     
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      company: '',
-      message: '',
-    });
+    try {
+      setIsSubmitting(true);
+      console.log('Form data being submitted:', formData);
+      
+      const { data, error } = await supabase.functions.invoke('send-contact-email', {
+        body: formData
+      });
+      
+      if (error) {
+        throw new Error(error.message || 'Failed to send message');
+      }
+      
+      console.log('Email sent response:', data);
+      
+      sonnerToast.success("Message Sent!", {
+        description: "We'll get back to you as soon as possible.",
+        duration: 5000,
+      });
+      
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        message: '',
+      });
+    } catch (error: any) {
+      console.error('Error sending message:', error);
+      toast({
+        title: "Message Failed to Send",
+        description: error.message || "There was a problem sending your message. Please try again later.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   
   return (
@@ -136,7 +171,7 @@ export default function ContactSection() {
               <div className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
-                    Full Name
+                    Full Name <span className="text-red-500">*</span>
                   </label>
                   <Input 
                     id="name"
@@ -151,7 +186,7 @@ export default function ContactSection() {
                 
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
-                    Email Address
+                    Email Address <span className="text-red-500">*</span>
                   </label>
                   <Input 
                     id="email"
@@ -181,7 +216,7 @@ export default function ContactSection() {
                 
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-1">
-                    Message
+                    Message <span className="text-red-500">*</span>
                   </label>
                   <Textarea 
                     id="message"
@@ -198,8 +233,9 @@ export default function ContactSection() {
                 <Button 
                   type="submit" 
                   className="w-full bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black"
+                  disabled={isSubmitting}
                 >
-                  Send Message
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                 </Button>
               </div>
             </form>

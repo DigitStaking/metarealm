@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer className="bg-metarealm-black border-t border-metarealm-gold/20">
       <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
             <div className="flex items-center mb-4">
               <img 
@@ -50,30 +50,6 @@ export default function Footer() {
                 </svg>
               </a>
             </div>
-          </div>
-          
-          <div>
-            <h3 className="text-lg font-bold text-metarealm-gold mb-4">Services</h3>
-            <ul className="space-y-3">
-              <li>
-                <a href="#services" className="text-gray-400 hover:text-metarealm-gold transition-colors">Game Marketing Strategy</a>
-              </li>
-              <li>
-                <a href="#services" className="text-gray-400 hover:text-metarealm-gold transition-colors">Influencer Campaigns</a>
-              </li>
-              <li>
-                <a href="#services" className="text-gray-400 hover:text-metarealm-gold transition-colors">Community Management</a>
-              </li>
-              <li>
-                <a href="#services" className="text-gray-400 hover:text-metarealm-gold transition-colors">PR & Media Relations</a>
-              </li>
-              <li>
-                <a href="#services" className="text-gray-400 hover:text-metarealm-gold transition-colors">Social Media Marketing</a>
-              </li>
-              <li>
-                <a href="#services" className="text-gray-400 hover:text-metarealm-gold transition-colors">Analytics & Reporting</a>
-              </li>
-            </ul>
           </div>
           
           <div>

@@ -13,28 +13,6 @@ export default function AboutSection() {
           <p className="text-gray-300 text-xl text-center max-w-4xl mx-auto mb-12">
             Full service gaming agency empowering the gaming ecosystem through immersive experiences, vibrant communities, and global connections.
           </p>
-          
-          <div className="grid grid-cols-2 gap-6 mb-8 max-w-4xl mx-auto">
-            <div>
-              <div className="text-3xl font-bold text-metarealm-gold">50+</div>
-              <p className="text-gray-400">Successful Game Launches</p>
-            </div>
-            
-            <div>
-              <div className="text-3xl font-bold text-metarealm-gold">100M+</div>
-              <p className="text-gray-400">Players Reached</p>
-            </div>
-            
-            <div>
-              <div className="text-3xl font-bold text-metarealm-gold">10+</div>
-              <p className="text-gray-400">Years of Experience</p>
-            </div>
-            
-            <div>
-              <div className="text-3xl font-bold text-metarealm-gold">200+</div>
-              <p className="text-gray-400">Industry Partners</p>
-            </div>
-          </div>
         </div>
         
         <div className="mb-16">

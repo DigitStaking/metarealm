@@ -41,7 +41,8 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Send email to site owner
     const emailToOwner = await resend.emails.send({
-      from: "MetaRealm Contact <contact@meta-realm.xyz>",
+      from: "MetaRealm <contact@meta-realm.xyz>",
+      reply_to: email,
       to: ["digitstak@meta-realm.xyz"],
       subject: `New Contact Form Submission from ${name}`,
       html: `

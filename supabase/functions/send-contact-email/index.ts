@@ -36,18 +36,29 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
+    // Logo URL - using a publicly accessible URL for the logo
+    const logoUrl = "https://meta-realm.xyz/lovable-uploads/2210f57c-011c-473a-8d01-a6f3c74289ce.png";
+
     // Send email to site owner
     const emailToOwner = await resend.emails.send({
       from: "MetaRealm Contact <contact@meta-realm.xyz>",
       to: ["digitstak@meta-realm.xyz"],
       subject: `New Contact Form Submission from ${name}`,
       html: `
-        <h1>New Contact Form Submission</h1>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Company:</strong> ${company || "Not provided"}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message}</p>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="text-align: center; margin-bottom: 20px;">
+            <img src="${logoUrl}" alt="MetaRealm Logo" style="max-height: 80px; width: auto;" />
+          </div>
+          <h1 style="color: #d4af37; text-align: center;">New Contact Form Submission</h1>
+          <div style="background-color: #f9f9f9; padding: 20px; border-radius: 5px;">
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Company:</strong> ${company || "Not provided"}</p>
+            <p><strong>Message:</strong></p>
+            <p>${message}</p>
+          </div>
+          <p style="color: #666; font-size: 12px; text-align: center; margin-top: 20px;">© ${new Date().getFullYear()} MetaRealm Gaming Agency</p>
+        </div>
       `,
     });
 
@@ -57,12 +68,20 @@ const handler = async (req: Request): Promise<Response> => {
       to: [email],
       subject: "Thank you for contacting MetaRealm",
       html: `
-        <h1>Thank you for contacting us!</h1>
-        <p>Hello ${name},</p>
-        <p>We've received your message and will get back to you as soon as possible.</p>
-        <p>Here's a copy of what you submitted:</p>
-        <p><strong>Message:</strong> ${message}</p>
-        <p>Best regards,<br>The MetaRealm Team</p>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="text-align: center; margin-bottom: 20px;">
+            <img src="${logoUrl}" alt="MetaRealm Logo" style="max-height: 80px; width: auto;" />
+          </div>
+          <h1 style="color: #d4af37; text-align: center;">Thank you for contacting us!</h1>
+          <div style="background-color: #f9f9f9; padding: 20px; border-radius: 5px;">
+            <p>Hello ${name},</p>
+            <p>We've received your message and will get back to you as soon as possible.</p>
+            <p>Here's a copy of what you submitted:</p>
+            <p><strong>Message:</strong> ${message}</p>
+            <p>Best regards,<br>The MetaRealm Team</p>
+          </div>
+          <p style="color: #666; font-size: 12px; text-align: center; margin-top: 20px;">© ${new Date().getFullYear()} MetaRealm Gaming Agency</p>
+        </div>
       `,
     });
 

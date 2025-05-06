@@ -1,8 +1,6 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Users, ArrowRight, MessageSquare, Share2, Mic, Twitter, Star, FileSearch, Award, TrendingUp } from "lucide-react";
-import { Link } from "react-router-dom";
 
 const services = [
   {
@@ -137,19 +135,8 @@ export default function ServicesSection() {
                   ))}
                 </ul>
               </CardContent>
-              <CardFooter>
-                <Button variant="outline" className="w-full border-metarealm-gold/50 text-metarealm-gold hover:bg-metarealm-gold/10">
-                  Learn More
-                </Button>
-              </CardFooter>
             </Card>
           ))}
-        </div>
-        
-        <div className="mt-16 text-center">
-          <Button className="bg-metarealm-gold hover:bg-metarealm-darkgold text-metarealm-black text-lg px-8 py-6">
-            View All Services
-          </Button>
         </div>
       </div>
     </section>

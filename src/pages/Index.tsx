@@ -6,6 +6,7 @@ import ServicesSection from "@/components/ServicesSection";
 import AboutSection from "@/components/AboutSection";
 import ClientsSection from "@/components/ClientsSection";
 import ContactSection from "@/components/ContactSection";
+import PrivacyPolicy from "@/components/PrivacyPolicy";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -21,6 +22,7 @@ const Index = () => {
       <AboutSection />
       <ClientsSection />
       <ContactSection />
+      <PrivacyPolicy />
       <Footer />
     </div>
   );

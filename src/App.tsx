@@ -14,12 +14,13 @@ const queryClient = new QueryClient({
     queries: {
       retry: false,
       refetchOnWindowFocus: false,
-      onError: (error) => {
-        // Prevent console errors for expected issues
-        if (!(error instanceof Error && 
-            error.message.includes('ERR_BLOCKED_BY_CLIENT') || 
-            error.message.includes('Unrecognized feature'))) {
-          console.error('Query error:', error);
+      meta: {
+        onError: (error: Error) => {
+          // Prevent console errors for expected issues
+          if (!(error.message.includes('ERR_BLOCKED_BY_CLIENT') || 
+               error.message.includes('Unrecognized feature'))) {
+            console.error('Query error:', error);
+          }
         }
       }
     },
